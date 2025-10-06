@@ -6,12 +6,12 @@ const app = express();
 app.use(express.json());
 
 // ✅ MongoDB connection
-mongoose.connect("mongodb://127.0.0.1:27017/productdb", {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+
+mongoose.connect("mongodb://127.0.0.1:27017/productdb")
 .then(() => console.log("✅ Connected to MongoDB"))
 .catch(err => console.error("❌ MongoDB connection error:", err));
+
+
 
 // ✅ CREATE - Add a new product
 app.post("/products", async (req, res) => {
